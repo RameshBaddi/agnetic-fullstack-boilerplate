@@ -1,0 +1,4 @@
+// The `generator client` and `datasource db` blocks are defined in
+// `schema/base.prisma` (loaded via prisma.config.ts multi-schema config).
+// This file is intentionally kept free of generator/datasource declarations
+// to avoid "generator 'client' cannot be defined because a generator with that name already exists."

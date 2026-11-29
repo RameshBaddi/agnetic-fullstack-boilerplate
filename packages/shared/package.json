@@ -1,0 +1,28 @@
+{
+    "name": "@my-app/shared",
+    "version": "0.1.0",
+    "private": true,
+    "exports": {
+        "./schemas/*": "./schemas/*.ts",
+        "./permissions/*": "./permissions/*.ts",
+        "./api-client/*": "./api-client/*.ts",
+        "./hooks/*": "./hooks/*.ts",
+        "./types/*": "./types/*.ts"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "zod": "^3.24.2"
+    },
+    "peerDependencies": {
+        "@tanstack/react-query": "^5.66.0",
+        "react": "^19.0.0"
+    },
+    "devDependencies": {
+        "@tanstack/react-query": "^5.66.0",
+        "@types/react": "^19.0.0",
+        "react": "^19.0.0",
+        "typescript": "^5.7.3"
+    }
+}

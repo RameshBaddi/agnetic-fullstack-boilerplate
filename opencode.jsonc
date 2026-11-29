@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "build",
+  // Additional instruction files loaded alongside AGENTS.md.
+  "instructions": [
+    "AGENTS.md"
+  ],
+  // Extra skill directories or HTTP catalogs.
+  // These directories contain SKILL.md files that are loaded on every chat.
+  "skills": [
+    "./.agent/skills"
+  ],
+  "mcp": {
+    "servers": {
+      "codegraph": {
+        "type": "local",
+        "command": [
+          "codegraph",
+          "serve",
+          "--mcp"
+        ],
+        "disabled": false,
+        "codemode": false
+      }
+    }
+  },
+  // Custom agents can be Markdown files in .opencode/agents/ or defined here.
+  // "agents": {
+  //   "reviewer": {
+  //     "description": "Reviews changes without editing files",
+  //     "mode": "subagent",
+  //     "system": "Focus on correctness, security, and missing tests.",
+  //     "permissions": [{ "action": "edit", "resource": "*", "effect": "deny" }]
+  //   }
+  // },
+  // Ordered permission rules; the last matching rule wins.
+  // "permissions": [
+  //   { "action": "shell", "resource": "git push *", "effect": "ask" }
+  // ]
+}

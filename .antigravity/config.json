@@ -1,0 +1,14 @@
+{
+  "$schema": "https://antigravity.ai/config.schema.json",
+  "version": 1,
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "skills": [
+    "./.agent/skills"
+  ],
+  "project": {
+    "name": "hublend",
+    "root": "."
+  }
+}

@@ -1,0 +1,20 @@
+{
+    "name": "my-app",
+    "private": true,
+    "packageManager": "pnpm@9.15.4",
+    "engines": {
+        "node": ">=20.0.0",
+        "pnpm": ">=9.0.0"
+    },
+    "scripts": {
+        "web-dev": "pnpm --filter web dev",
+        "build": "pnpm --filter web build",
+        "start": "pnpm --filter web start",
+        "lint": "pnpm -r lint",
+        "typecheck": "pnpm -r typecheck",
+        "db:up": "docker compose up -d",
+        "db:down": "docker compose down",
+        "db:scale:up": "docker compose --profile scale up -d",
+        "docker:build": "docker build -f apps/web/Dockerfile -t my-app-web ."
+    }
+}

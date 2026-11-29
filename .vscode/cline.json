@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "skills": [
+    "../.agent/skills"
+  ],
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "project": {
+    "name": "hublend",
+    "type": "monorepo",
+    "stack": [
+      "nextjs",
+      "prisma",
+      "better-auth",
+      "tanstack-query"
+    ]
+  }
+}
