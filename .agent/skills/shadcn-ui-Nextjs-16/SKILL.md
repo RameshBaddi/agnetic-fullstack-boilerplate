@@ -1,5 +1,5 @@
 ---
-name: shadcn-ui-Nextjs-16
+name: shadcn-ui-nextjs-16
 description: Installation, components, blocks, forms, theming, and MCP guidance for shadcn/ui in modern Next.js projects using pnpm
 keywords: ["shadcn", "ui", "Next.js", "pnpm", "blocks", "sonner", "forms", "dark-mode", "mcp"]
 ---

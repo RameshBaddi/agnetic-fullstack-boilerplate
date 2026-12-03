@@ -1,5 +1,14 @@
 {
   "mcpServers": {
+    "codegraph": {
+      "type": "stdio",
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp"
+      ],
+      "alwaysLoad": true
+    },
     "shadcn": {
       "command": "npx",
       "args": ["shadcn@latest", "mcp"]
