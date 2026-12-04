@@ -18,7 +18,7 @@ function BrandMark() {
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-sm font-bold text-white shadow-sm ring-1 ring-white/20">
                 H
             </span>
-            <span className="text-base font-semibold tracking-tight uppercase">Hublend</span>
+            <span className="text-base font-semibold tracking-wide uppercase">Hublend</span>
         </div>
     );
 }
