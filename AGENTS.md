@@ -1,12 +1,18 @@
 # AGENTS.md — Project Architecture & Engineering Rules
 
-# Primary instructions
-- When defining or modifying UI/UX always use your Types or Instance in its own feature file
-- When creating a new UI/UX focus on mobile 1st approach then scale to web 
-- Whenever local state is needed use Zustand store and presist the state.
-- When asked for UI design reference check the attachment with the same chat session.
-- Never use hardcoded colors, use the colors from tailwind config.
-- Never use !important in any case.
+## UI/UX Architecture
+- **Component Isolation:** Always define or modify UI components (Types or Instances) within their own dedicated feature file. Do not inline or scatter component definitions across unrelated files.
+- **Mobile-First Design:** When building any new UI/UX, start with the mobile layout first, then progressively scale up to web/desktop breakpoints.
+
+## State Management
+- **Zustand for Local State:** Whenever local state is required, use a Zustand store. Always enable persistence (`persist` middleware) for that store so the state survives reloads.
+
+## Design References
+- **Check Attachments:** When the user asks for a UI design reference, always inspect the attachment provided in the same chat session before implementing.
+
+## Styling Rules
+- **No Hardcoded Colors:** Never hardcode color values (hex, rgb, hsl, etc.). Always reference colors defined in the Tailwind config (e.g., `bg-primary`, `text-secondary`).
+- **No `!important`:** Never use `!important` in any CSS or Tailwind class, under any circumstance. Resolve specificity issues through proper structure instead.
 
 ## 0. Session Initialization & CodeGraph Sync (Mandatory)
 - **Initialize or sync CodeGraph at the start of every new session.** Check if CodeGraph is already initialized in the repository (e.g., `.codegraph/` directory exists); if not found, run `codegraph init` first, then run `codegraph sync` before inspecting files, planning architecture, or making edits so your codebase index and dependency graph reflect the latest repository state.
