@@ -10,6 +10,7 @@ export default defineConfig({
     schema: path.join("prisma", "schema"),
     migrations: {
         path: path.join("prisma", "migrations"),
+        seed: "tsx prisma/seed.ts",
     },
     datasource: {
         // Fallback allows `prisma generate` to succeed during `pnpm install` / Docker builds before runtime env vars are injected

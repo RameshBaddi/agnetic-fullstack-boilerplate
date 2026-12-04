@@ -1,10 +1,23 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { admin, emailOTP, phoneNumber } from "better-auth/plugins";
+import { createAccessControl } from "better-auth/plugins/access";
+import { adminAc, defaultStatements } from "better-auth/plugins/admin/access";
 import { expo } from "@better-auth/expo";
 import { prisma } from "@/server/db/prisma";
 import { sendTemplatedEmail } from "@/server/notifications/email.service";
 import { sendTemplatedSms } from "@/server/notifications/sms.service";
+
+// Admin role definitions. Role keys MUST exactly match the `UserRole` enum
+// values because Better Auth resolves role permissions by exact name lookup.
+const statement = { ...defaultStatements } as const;
+const adminAccessControl = createAccessControl(statement);
+
+const adminRoleDefinitions = {
+    SUPER_ADMIN: adminAccessControl.newRole({ ...adminAc.statements }),
+    ADMIN: adminAccessControl.newRole({ ...adminAc.statements }),
+    USER: adminAccessControl.newRole({ user: [], session: [] }),
+};
 
 export const auth = betterAuth({
     database: prismaAdapter(prisma, {
@@ -26,8 +39,10 @@ export const auth = betterAuth({
     plugins: [
         expo(),
         admin({
+            ac: adminAccessControl,
+            roles: adminRoleDefinitions,
             defaultRole: "USER",
-            adminRoles: ["ADMIN"],
+            adminRoles: ["SUPER_ADMIN", "ADMIN"],
         }),
         emailOTP({
             otpLength: 6,
@@ -51,7 +66,7 @@ export const auth = betterAuth({
                 });
             },
             signUpOnVerification: {
-                getTempEmail: (phone) => `${phone.replace(/\+/g, "")}@phone.hublend.local`,
+                getTempEmail: (phone) => `${phone}@phone.hublend.local`,
                 getTempName: (phone) => phone,
             },
         }),

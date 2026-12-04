@@ -1,10 +1,36 @@
 import { z } from "zod";
 
-/** E.164 phone number: + followed by 1-15 digits, no leading 0 after + */
+/**
+ * A 10-digit mobile number stored in its canonical, country-code-less local
+ * form (e.g. "9876543210"). Users type the number WITHOUT the `+91` country
+ * code; any leading `+91` / `91` / `0` that slips through (e.g. from a paste)
+ * is stripped by {@link normalizeMobileNumber} before validation so Web and
+ * mobile always resolve to the same value.
+ */
+export const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
+
+/**
+ * Normalizes a user-entered mobile number to its canonical 10-digit local form.
+ * Removes spaces, dashes, parentheses and an optional leading `+91` / `91` / `0`
+ * prefix so numbers typed with or without the country code are equivalent.
+ * Pure, platform-agnostic helper — safe to reuse on Web and in React Native.
+ */
+export function normalizeMobileNumber(input: string): string {
+    const digits = input.replace(/\D/g, "");
+    if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+    if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+    return digits;
+}
+
+/** 10-digit local mobile number (no country code), e.g. "9876543210". */
 export const phoneNumberSchema = z
     .string()
-    .min(1, "Phone number is required")
-    .regex(/^\+[1-9]\d{1,14}$/, "Invalid phone number. Use E.164 format (e.g. +1234567890)");
+    .trim()
+    .min(1, "Mobile number is required")
+    .transform(normalizeMobileNumber)
+    .refine((value) => INDIAN_MOBILE_REGEX.test(value), {
+        message: "Enter a valid 10-digit mobile number (without +91)",
+    });
 
 export const otpSchema = z
     .string()

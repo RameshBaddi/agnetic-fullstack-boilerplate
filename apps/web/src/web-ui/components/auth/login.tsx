@@ -111,9 +111,10 @@ function CredentialsForm({
                     id="phone"
                     type="tel"
                     inputMode="tel"
-                    placeholder="9988XXXXXX"
+                    placeholder="10-digit mobile number"
                     value={phoneNumber}
-                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                    maxLength={10}
                     required
                     autoComplete="tel"
                     autoCapitalize="none"

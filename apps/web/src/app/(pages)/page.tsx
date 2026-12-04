@@ -1,5 +1,5 @@
-import { LoginPage } from "@/web-ui/components/auth/login";
+import { Hero } from "@/web-ui/components/hero/hero";
 
 export default function HomePage() {
-    return <LoginPage />;
+    return <Hero />
 }

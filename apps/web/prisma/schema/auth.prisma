@@ -1,6 +1,11 @@
 enum UserRole {
     USER
+    SUPER_ADMIN
     ADMIN
+    ACCOUNTANT
+    ASM // Area Sales Manager
+    EXECUTIVE
+    RTOA // RTO Agent
 }
 
 model User {

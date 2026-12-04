@@ -92,7 +92,7 @@ export async function verifyAndRegister(params: {
         where: { phoneNumber },
     });
 
-    const tempEmail = `${phoneNumber.replace(/^\+/, "")}@phone.hublend.local`;
+    const tempEmail = `${phoneNumber}@phone.hublend.local`;
     const displayName = name ?? phoneNumber;
 
     let user: any;

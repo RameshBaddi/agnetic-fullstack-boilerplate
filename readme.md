@@ -117,6 +117,7 @@ The web app will be available at `http://localhost:3000` and the REST API at `ht
 | **Add shadcn/ui Component** | `pnpm --filter web dlx shadcn@latest add <component>` |
 | **Create Prisma Migration** | `pnpm --filter web exec prisma migrate dev --name <name>` |
 | **Generate Prisma Client** | `pnpm --filter web exec prisma generate` |
+| **Seed App Users** | `pnpm --filter web db:seed` |
 | **Start Local PostgreSQL** | `docker compose up -d` |
 | **Start Local PostgreSQL + Redis** | `docker compose --profile scale up -d` |
 | **Build Production Docker Image** | `docker build -f apps/web/Dockerfile -t my-app-web .` |
@@ -146,4 +147,5 @@ The web app will be available at `http://localhost:3000` and the REST API at `ht
 - Run Production Stack via Docker (hublend/): docker compose -f docker-compose.prod.yml --env-file .env up -d --build
 - Generate Prisma Client (hublend/ — Human Only): pnpm --filter web exec prisma generate
 - Run Prisma Migration (hublend/ — Human Only): pnpm --filter web exec prisma migrate dev --name <migration_name>
+- Seed App Users (hublend/): pnpm --filter web db:seed
 - Add shadcn/ui Component (hublend/apps/web/): pnpm dlx shadcn@latest add <component>
