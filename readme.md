@@ -1,4 +1,4 @@
-# My App
+# Hublend
 
 A full-stack monorepo running a **Next.js web application and versioned REST API** today, architected to scale seamlessly to a **React Native / Expo mobile app** and **Redis/BullMQ** background workers without refactoring.
 

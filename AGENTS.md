@@ -1,5 +1,13 @@
 # AGENTS.md — Project Architecture & Engineering Rules
 
+# Primary instructions
+- When defining or modifying UI/UX always use your Types or Instance in its own feature file
+- When creating a new UI/UX focus on mobile 1st approach then scale to web 
+- Whenever local state is needed use Zustand store and presist the state.
+- When asked for UI design reference check the attachment with the same chat session.
+- Never use hardcoded colors, use the colors from tailwind config.
+- Never use !important in any case.
+
 ## 0. Session Initialization & CodeGraph Sync (Mandatory)
 - **Initialize or sync CodeGraph at the start of every new session.** Check if CodeGraph is already initialized in the repository (e.g., `.codegraph/` directory exists); if not found, run `codegraph init` first, then run `codegraph sync` before inspecting files, planning architecture, or making edits so your codebase index and dependency graph reflect the latest repository state.
 - **Re-sync after major structural changes:** Run `codegraph sync` again after creating new modules, moving files across workspaces (`apps/web`, `packages/shared`), or updating dependencies.

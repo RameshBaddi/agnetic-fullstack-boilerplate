@@ -96,7 +96,7 @@ export function Hero() {
                     className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6"
                 >
                     <Button
-                        variant="storeHero"
+                        variant="default"
                         className="w-full sm:w-auto rounded-full h-auto px-[28px] py-[14px] focus-visible:ring-2 focus-visible:ring-primary"
                     >
                         Get started

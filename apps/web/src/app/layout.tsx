@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "My App",
+    title: "Hublend",
     description: "Full-stack Next.js web app & REST API",
 };
 
